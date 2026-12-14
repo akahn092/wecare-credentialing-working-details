@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeCare Partnership Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: founders answering an investor's four questions, warm and exact
+   IDEA a reply letter: his questions printed as tabs on top, each answered in full, evidence underneath
+   PICTURE interactive client journey, team that grows as clients sign, partner process matrix
+   COLOUR black ground, electric blue lead, emerald for growth, amber for the money and the asks
+   TYPE Sora for headings and figures + Inter for text
+   LAYOUT question bar first, four answer bands, then evidence bands; phone stacks every grid */
+:root{color-scheme:dark;--bg:#07090c;--s1:#0e1217;--s2:#151a21;--s3:#1c232c;--line:#252d37;--ink:#f3f5f7;--mut:#9ba5b1;--blue:#3d8bff;--green:#2fd48a;--amber:#ffa630}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;font-weight:800;text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700;text-wrap:balance;max-width:26ch}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.lede{color:var(--mut);font-size:17.5px;max-width:64ch;margin-top:14px}
+.asked{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.hero{background:radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--blue) 22%,transparent),transparent 70%),var(--bg)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:34px;font-family:Sora,sans-serif;font-weight:700}
+.top i{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
+.top span{color:var(--mut);font-family:Inter,sans-serif;font-weight:500;font-size:14px;margin-left:4px}
+.qbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qbar .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;padding:10px max(5vw,16px)}
+.qb{display:block;text-decoration:none;color:var(--mut);background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.3;transition:all .2s}
+.qb b{display:block;color:var(--ink);font-weight:600}
+.qb:hover,.qb:focus-visible{border-color:var(--blue);outline:none}
+.qb.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--s1));color:var(--ink)}
+.qb.more{display:grid;place-items:center;font-weight:600;color:var(--ink);padding-inline:16px}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.status{display:grid;gap:8px}
+.sx{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px}
+.sx small{color:var(--mut);font-size:14px}
+.sx b{display:flex;align-items:center;gap:8px;font-weight:600}
+.sx b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--green));flex:none}
+.qcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.qc{display:block;text-decoration:none;color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .2s,border-color .2s}
+.qc:hover,.qc:focus-visible{transform:translateY(-4px);border-color:var(--blue);outline:none}
+.qc small{color:var(--amber);font-weight:600;font-size:13.5px}
+.qc b{display:block;font-family:Sora,sans-serif;font-size:18px;line-height:1.3;margin-top:8px}
+.qc span{display:block;color:var(--mut);font-size:14px;margin-top:10px}
+.qc em{display:block;font-style:normal;color:var(--blue);font-weight:600;font-size:14px;margin-top:14px}
+.journey{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.steps{display:grid;gap:8px}
+.stp{all:unset;box-sizing:border-box;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .25s;min-height:44px}
+.stp i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Sora,sans-serif;font-weight:700;background:var(--s3);color:var(--mut);transition:all .25s}
+.stp b{font-weight:600;font-size:15.5px}
+.stp span{display:block;color:var(--mut);font-size:14px}
+.stp:hover{border-color:color-mix(in srgb,var(--blue) 60%,var(--line))}
+.stp:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stp.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--s1))}
+.stp.on i{background:var(--blue);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--blue) 60%,transparent)}
+.stp.done i{background:color-mix(in srgb,var(--green) 25%,var(--s3));color:var(--green)}
+.panel{background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 16%,var(--s2)),var(--s2) 60%);border:1px solid color-mix(in srgb,var(--blue) 40%,var(--line));border-radius:14px;padding:26px;display:flex;flex-direction:column}
+.panel small{color:var(--blue);font-weight:600;font-size:14px}
+.panel h3{font-size:24px;margin-top:6px}
+.panel p{color:var(--mut);margin-top:12px}
+.panel .why{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.panel .why::before{content:"Why it matters: ";color:var(--green);font-weight:600}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue)}
+.ctrl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--s3);border:1px solid var(--line);font-weight:600;font-size:14.5px}
+.btn:hover{border-color:var(--blue)}.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.vc{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px}
+.vc h3{font-size:16px;margin-bottom:12px}
+.vc ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+.vc li+li{margin-top:6px}
+.vc.bad li:last-child{color:#ff6b6b;font-weight:600}
+.vc.good{border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.vc.good li:last-child{color:var(--green);font-weight:600}
+.callout{margin-top:24px;background:var(--s1);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:0 12px 12px 0;padding:18px 22px}
+.callout b{display:block;color:var(--amber);font-size:15px;margin-bottom:6px}
+.callout p{color:var(--ink)}
+.seg{display:inline-flex;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:4px;margin-top:26px}
+.seg button{all:unset;cursor:pointer;padding:10px 18px;border-radius:9px;font-weight:600;font-size:14.5px;color:var(--mut);min-height:24px}
+.seg button.on{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--blue)}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.grp{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px;transition:opacity .35s,border-color .35s}
+.grp h3{font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.grp h3 span{color:var(--mut);font-family:Inter,sans-serif;font-weight:500;font-size:14px}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4em,1fr));gap:8px;margin-top:16px}
+.seat{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:14px 8px 12px;text-align:center;font-size:13.5px;transition:all .35s}
+.seat i{display:block;position:relative;width:26px;height:26px;margin:0 auto 26px;border-radius:50%;background:var(--c);transition:background .35s}
+.seat i::after{content:"";position:absolute;left:-7px;top:30px;width:40px;height:16px;border-radius:20px 20px 4px 4px;background:var(--c);opacity:.5}
+.seat.dim{opacity:.38}
+.seat.dim i{background:var(--mut)}
+.seat.dim i::after{background:var(--mut)}
+.grp.dim{opacity:.55}
+.grp.lit{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.ai{margin-top:20px;color:var(--mut);font-size:15px;max-width:80ch}
+.ai b{color:var(--ink)}
+.mx{width:100%;border-collapse:collapse;font-size:15px}
+.mx th,.mx td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx thead th{font-family:Sora,sans-serif;font-size:15px;font-weight:700;cursor:pointer;border-radius:8px 8px 0 0;transition:background .2s}
+.mx thead th small{display:block;font-family:Inter,sans-serif;font-weight:500;color:var(--mut);font-size:12.5px}
+.mx td i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--blue);vertical-align:middle}
+.mx td i.lead{width:18px;height:18px;background:var(--green);box-shadow:0 0 10px color-mix(in srgb,var(--green) 60%,transparent)}
+.mx .hl{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.mx tbody tr:hover td{background:var(--s2)}
+.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;color:var(--mut);font-size:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+.money{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);margin-top:30px;align-items:start}
+.ask{background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 16%,var(--s2)),var(--s2) 65%);border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));border-radius:16px;padding:28px;position:sticky;top:150px}
+.ask small{color:var(--mut);font-size:15px}
+.ask .fig{font-size:clamp(38px,5vw,58px);font-weight:800;line-height:1.05;color:var(--amber);margin-top:8px}
+.ask .per{font-size:17px;margin-top:4px}
+.ask .sep{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.ask .sep b{color:var(--ink)}
+.cov{display:grid;gap:10px}
+.cv{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px;transition:border-color .2s}
+.cv:hover,.cv:focus-visible{border-color:var(--amber);outline:none}
+.cv .ic{width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--amber) 18%,var(--s3));color:var(--amber);display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:700;font-size:13px}
+.cv b{display:block;font-size:15.5px}
+.cv .s{display:block;color:var(--mut);font-size:14.5px;margin-top:3px}
+.cv .d{display:none;color:var(--ink);font-size:14.5px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.cv.open .d{display:block}
+.cv .pm{color:var(--mut);font-weight:700;font-size:20px;line-height:1;text-align:center;transition:transform .2s}
+.cv.open .pm{transform:rotate(45deg);color:var(--amber)}
+.report{margin-top:22px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px}
+.report h3{font-size:16px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.rg{background:var(--s2);border-radius:10px;padding:14px}
+.rg small{color:var(--mut);font-size:13px}
+.rg b{display:block;font-family:Sora,sans-serif;font-size:15px;margin-top:4px}
+.divider{background:var(--s1)}
+.divider h2{max-width:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:22px}
+.divider .card{background:var(--bg)}
+.card h3{font-size:17px;margin-bottom:14px}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+.mbar{display:grid;grid-template-columns:4em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14.5px;margin-top:10px}
+.mbar .t{height:26px;background:var(--s2);border-radius:6px;overflow:hidden}
+.mbar .f{height:100%;width:0;border-radius:6px;background:var(--s3);transition:width 1.1s ease}
+.mbar .f.hot{background:linear-gradient(90deg,var(--blue),var(--green))}
+.mbar .v{text-align:right;font-weight:600;white-space:nowrap}
+.mg{color:var(--mut);font-size:13.5px;margin-top:16px}
+.big{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(38px,5.4vw,64px);line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--green)}
+.dn{margin-top:14px}
+.dn p{font-size:14.5px}
+.dt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.dt div{background:var(--s2);border-radius:10px;padding:12px}
+.dt small{color:var(--mut);font-size:13px}
+.dt b{display:block;font-family:Sora,sans-serif;font-size:24px}
+.dt div:last-child b{color:#ff6b6b}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center;margin-top:22px}
+.ctl{display:grid;gap:18px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mut)}
+.ctl output{color:var(--ink);font-weight:600;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--green) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--green) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:5px solid var(--green)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--green)}
+input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.res{background:var(--s2);border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));border-radius:14px;padding:24px}
+.divider .res{background:var(--s2)}
+.res p{color:var(--mut);font-size:14.5px}
+.res .sub{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.res .sub b{display:block;font-family:Sora,sans-serif;font-size:21px;color:var(--ink);white-space:nowrap}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr td{padding:11px 4px;border-bottom:1px solid var(--line)}
+table.pr td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+table.pr tr.hi td{color:var(--green)}
+.lanes{min-width:560px}
+.mh,.lane{display:grid;grid-template-columns:4.5em repeat(12,minmax(0,1fr));gap:3px}
+.mh{font-size:12.5px;color:var(--mut);text-align:center;margin-bottom:6px}
+.lane{margin-bottom:6px;align-items:center}
+.lane>span{font-size:14px;font-weight:600}
+.lane>i{height:26px;border-radius:4px}
+.lane>i.win{background:repeating-linear-gradient(135deg,var(--blue) 0 5px,color-mix(in srgb,var(--blue) 25%,transparent) 5px 10px)}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.pg{background:var(--s2);border-radius:10px;padding:14px}
+.pg b{font-family:Sora,sans-serif;font-size:26px;color:var(--green)}
+.pg span{display:block;font-size:14px}
+.pg small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.4}
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.exp div{background:var(--s2);border-radius:10px;padding:14px}
+.exp b{display:block;font-family:Sora,sans-serif;font-size:26px;color:var(--blue)}
+.exp small{color:var(--mut);font-size:13.5px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.ck{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ck i{width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--green) 20%,transparent);position:relative}
+.ck i::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ck b{display:block}
+.ck span{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+table.fn{width:100%;border-collapse:collapse;font-size:15px}
+table.fn th,table.fn td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.fn th{color:var(--mut);font-weight:500;font-size:13.5px}
+table.fn td:first-child{font-weight:600;white-space:nowrap}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px;position:relative}
+.rd{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px;border-top:3px solid var(--c)}
+.rd b{display:block;font-size:15.5px}
+.rd span{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.rd:nth-child(1){--c:var(--blue)}.rd:nth-child(2){--c:var(--blue)}.rd:nth-child(3){--c:var(--green)}.rd:nth-child(4){--c:var(--green)}.rd:nth-child(5){--c:var(--amber)}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.sm{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:20px}
+.sm b{display:block;font-family:Sora,sans-serif;font-size:18px;line-height:1.25}
+.sm span{display:block;color:var(--mut);font-size:14.5px;margin-top:8px}
+.sm:nth-child(1) b{color:var(--blue)}.sm:nth-child(2) b{color:var(--green)}.sm:nth-child(3) b{color:var(--ink)}.sm:nth-child(4) b{color:var(--amber)}
+.lf{margin:0;padding-left:20px;color:var(--mut)}.lf li+li{margin-top:8px}.lf li::marker{color:var(--blue);font-weight:700}
+.ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}.ul li+li{margin-top:6px}
+.partners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.pt{background:var(--s1);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:20px;transition:all .25s;cursor:default;outline:none}
+.pt b{display:block;font-family:Sora,sans-serif;font-size:22px;color:var(--c)}
+.pt span{display:block;color:var(--mut);margin-top:8px}
+.pt:nth-child(1){--c:var(--blue)}.pt:nth-child(2){--c:var(--green)}.pt:nth-child(3){--c:var(--amber)}.pt:nth-child(4){--c:var(--ink)}
+.partners:hover .pt,.partners:focus-within .pt{opacity:.45}.partners .pt:hover,.partners .pt:focus{opacity:1;transform:translateY(-4px);background:color-mix(in srgb,var(--c) 10%,var(--s1))}
+.pt:hover span,.pt:focus span{color:var(--ink)}
+table.pr td:last-child{white-space:normal}
+@media(max-width:900px){.qbar .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.qb.more{display:none}.intro,.journey,.team,.money,.two,.calc{grid-template-columns:minmax(0,1fr)}.qcards,.sum,.partners{grid-template-columns:repeat(2,minmax(0,1fr))}.ask{position:static}.road{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){html{scroll-padding-top:120px}.qb{padding:7px 10px;font-size:13px}.qb span{display:none}.qcards,.sum,.vs,.checks,.road{grid-template-columns:minmax(0,1fr)}.sx{grid-template-columns:7.5em minmax(0,1fr)}.mx{font-size:13.5px}.mx th,.mx td{padding:10px 6px}table.fn td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band hero"><div class="wrap">
+<div class="top"><i></i>WeCare Credentialing<span>For Khalid</span></div>
+<div class="intro">
+<div>
+<h1>WeCare: where we are, how it works, and what we need</h1>
+<p class="lede" style="color:var(--ink)">Khalid, thank you for the questions. They're the right ones, and we'd rather answer them fully now than leave anything open.</p><p class="lede">We've worked in US medical billing and healthcare marketing for over 6 years. We've run the ads, taken the calls, onboarded the clients, and seen what makes a practice stay or leave. WeCare is what we're building with that experience, under our own name.</p>
+</div>
+<div class="status"><p style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:4px">Where we stand today</p>
+<div class="sx"><small>Website</small><b>Live</b></div>
+<div class="sx"><small>SEO</small><b>Running every month</b></div>
+<div class="sx"><small>Team</small><b>7 people, full time</b></div>
+<div class="sx" style="--c:var(--amber)"><small>US registration</small><b>In progress</b></div>
+<div class="sx" style="--c:var(--blue)"><small>Google Ads</small><b>Launching Jan to Feb</b></div>
+</div>
+</div>
+<div class="qcards">
+<a class="qc" href="#q1"><small>You asked</small><b>How does it work?</b><em>Read answer ↓</em></a>
+<a class="qc" href="#q2"><small>You asked</small><b>How many resources, and what types?</b><em>Read answer ↓</em></a>
+<a class="qc" href="#q3"><small>You asked</small><b>What's the process?</b><em>Read answer ↓</em></a>
+<a class="qc" href="#q4"><small>You asked</small><b>How much funding do you need?</b><em>Read answer ↓</em></a>
+</div>
+</div></section>
+
+<nav class="qbar" aria-label="Questions"><div class="wrap">
+<a class="qb" href="#q1" data-q="q1"><b>How it works</b><span>Question 1</span></a>
+<a class="qb" href="#q2" data-q="q2"><b>Resources</b><span>Question 2</span></a>
+<a class="qb" href="#q3" data-q="q3"><b>Process</b><span>Question 3</span></a>
+<a class="qb" href="#q4" data-q="q4"><b>Funding</b><span>Question 4</span></a>
+<a class="qb more" href="#evidence" data-q="evidence">More ↓</a>
+</div></nav>
+
+<section class="band" id="q1"><div class="wrap">
+<div class="asked">You asked: how does it work?</div>
+<h2>The idea, in one line: we come in through credentialing, and we grow through billing</h2>
+<p class="lede">Here's why. In this industry, getting a billing lead is the easy part. Closing it as a new company is where most fail. Before a practice hands over its billing, it almost always asks: <i>"Can I speak to one of your current clients?"</i> A new company has no answer to that.</p><p class="lede">Credentialing is different. A doctor who needs credentialing needs it now, and cares about speed, not references. So we start there.</p>
+<div class="journey">
+<div class="steps" id="steps"></div>
+<div class="panel" aria-live="polite">
+<small id="pk"></small>
+<h3 id="ph"></h3>
+<p id="pp"></p>
+<p class="why" id="pw" hidden></p>
+<div class="bar"><i id="pb"></i></div>
+<div class="ctrl"><button class="btn" id="prev" type="button">← Back</button><button class="btn" id="play" type="button">Pause</button><button class="btn" id="next" type="button">Next →</button></div>
+</div>
+</div>
+<div class="vs">
+<div class="vc bad"><h3>Going straight for billing</h3><ol><li>Billing lead comes in</li><li>Sales call</li><li>"Can I speak to a current client?"</li><li>No reference, deal lost</li></ol></div>
+<div class="vc good"><h3>Our way: credentialing first</h3><ol><li>Credentialing lead comes in</li><li>No reference asked</li><li>2 to 3 months working together</li><li>Billing offered as a team they already know</li><li>Billing client, and a reference for the next one</li></ol></div>
+</div>
+</div></section>
+
+<section class="band" id="q2"><div class="wrap">
+<div class="asked">You asked: how many resources, and what types?</div>
+<h2>Seven people are already working on WeCare full time</h2>
+<p class="lede">We don't carry salaries for work that doesn't exist yet. The right people come in the moment a client does. Switch between the two views below.</p>
+<div class="seg" role="tablist"><button type="button" class="on" id="tNow">Working today</button><button type="button" id="tGrow">As clients sign</button></div>
+<div class="team">
+<div class="grp" id="gNow"><h3>Marketing and growth team <span>7 full time, today</span></h3><div class="seats" id="sNow"></div></div>
+<div class="grp dim" id="gGrow"><h3>Billing and credentialing team <span>Hired as clients sign</span></h3><div class="seats" id="sGrow"></div></div>
+</div>
+<div class="card" style="margin-top:24px"><h3>How a lead becomes a client</h3>
+<ol class="lf"><li>A lead comes in through SEO or Google Ads.</li><li>We pass it to senior medical billing professionals we already work with. They know credentialing just as well as billing.</li><li>They take the call, hold the meeting, understand how the practice works, and convert the lead.</li><li>Once the client signs, we bring them on, part time or full time depending on the size of the project.</li></ol></div>
+<div class="callout"><b>You may ask: If you haven't hired anyone for billing or credentialing, who does the work when the first client signs?</b><p>The same senior people who closed the deal. They're experienced, available, and can start straight away. We don't have to search for anyone or train anyone from zero.</p></div>
+<p class="ai"><b>One thing we do differently:</b> we don't hand our content or graphics to AI. Google targets mass-produced, low-value content, and doctors can tell the difference too. Everything on WeCare is written by people, for doctors, around the questions they actually search.</p>
+</div></section>
+
+<section class="band" id="q3"><div class="wrap">
+<div class="asked">You asked: what's the process?</div>
+<h2>Who leads what</h2>
+<p class="lede">Hover over or tap a partner to highlight their area.</p>
+<div class="partners" id="partners">
+<div class="pt" tabindex="0"><b>Abdullah</b><span>Project strategy and overall direction</span></div>
+<div class="pt" tabindex="0"><b>Zahid</b><span>Execution, day to day</span></div>
+<div class="pt" tabindex="0"><b>Bilal</b><span>Project lead</span></div>
+<div class="pt" tabindex="0"><b>Waqar</b><span>Hiring, office management and accounts</span></div>
+</div>
+
+</div></section>
+
+<section class="band" id="q4"><div class="wrap">
+<div class="asked">You asked: how much funding do you need?</div>
+<h2>The funding</h2>
+<div class="money">
+<div class="ask"><small>We're asking for</small><div class="fig">£1,000 to £1,500</div><p class="per">per month</p>
+<p class="sep"><b>What it doesn't cover: Google Ads.</b> That's a separate budget, set once we see the current auction rates.</p></div>
+<div>
+<div class="cov" id="cov"></div>
+<div class="callout"><b>You may ask: How will I know where the money is going?</b><p>You'll get a monthly report covering spend, leads, clients signed and revenue. Simple numbers, every month.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band divider" id="evidence"><div class="wrap">
+<h2>Why this market</h2>
+<p class="lede">This isn't a small niche, and the problems that make doctors outsource are getting worse every year.</p>
+<div class="two">
+<div class="card"><h3>The market is big and growing, USD billions</h3><div id="mkt"></div>
+<p class="note">Research firms give different totals, but all of them show double-digit growth for billing outsourcing.</p></div>
+<div class="card"><h3>Denials keep rising</h3>
+<div class="dn"><p>Providers with a denial rate of 10% or higher</p><div class="dt"><div><small>2024</small><b>38%</b></div><div><small>2025</small><b>41%</b></div></div></div>
+<div class="dn" style="margin-top:16px"><p>Denials caused by missing or inaccurate data</p><div class="dt"><div><small>2024</small><b>46%</b></div><div><small>2025</small><b>50%</b></div></div></div>
+<p class="note">Over $20 billion a year goes on reworking denied claims alone. Missing or wrong data is exactly what a good billing team fixes.</p></div>
+</div>
+
+<div class="card" style="margin-top:20px"><h3>Credentialing delays cost real money</h3>
+<div class="calc">
+<div class="ctl">
+<div><label for="cd">Credentialing delay <output id="cdo"></output></label><input type="range" id="cd" min="30" max="180" step="10" value="90"></div>
+<div><label for="cl">Lost revenue per provider per day <output id="clo"></output></label><input type="range" id="cl" min="1000" max="5000" step="250" value="2000"></div>
+<div><label for="cp">Providers waiting <output id="cpo"></output></label><input type="range" id="cp" min="1" max="10" step="1" value="1"></div>
+</div>
+<div class="res"><p>Revenue lost to the delay</p><div class="big" id="cr"></div><div class="sub"><p>Per provider<b id="cr1"></b></p><p>Per week<b id="cr2"></b></p></div></div>
+</div>
+<p class="note">69% of health systems, hospitals and provider groups report losses of $1,000 to $5,000 per provider per day from enrollment delays.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>What billing pays once a client converts</h3><p style="color:var(--mut);font-size:15px">One billing client is recurring income every month, often for years, because practices rarely switch billing companies once things work.</p>
+<div class="calc">
+<div class="ctl">
+<div><label for="bp">Providers in the practice <output id="bpo"></output></label><input type="range" id="bp" min="1" max="15" step="1" value="3"></div>
+<div><label for="bc">Annual collections per provider <output id="bco"></output></label><input type="range" id="bc" min="200000" max="1000000" step="25000" value="500000"></div>
+<div><label for="br">Our billing rate <output id="bro"></output></label><input type="range" id="br" min="4" max="10" step="0.5" value="6"></div>
+</div>
+<div class="res"><p>WeCare revenue from this one client, per year</p><div class="big" id="bres"></div><div class="sub"><p>Per month<b id="bm"></b></p><p>Practice collections<b id="bt"></b></p></div></div>
+</div>
+<table class="pr" style="margin-top:20px"><tbody>
+<tr><td>Percentage of collections</td><td>4% to 10%</td></tr>
+<tr class="hi"><td>Most common range</td><td>5% to 7%</td></tr>
+<tr><td>Per claim</td><td>$3 to $10</td></tr>
+<tr><td>Monthly fixed fee</td><td>$500 to $5,000+</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="growth"><div class="wrap">
+<h2>How we'll bring in clients</h2>
+<p class="lede">We're starting with the two channels we know best, and adding more only when the numbers say so.</p>
+<div class="two">
+<div class="card"><h3>SEO, running now and never stopping</h3>
+<ul class="ul"><li>Every month: new pages, content and off-page work</li><li>It takes time. Realistically, organic leads start coming in month 4 to 6</li><li>After that it keeps bringing leads without a cost per click, and it builds the base for the billing website too</li></ul>
+<div class="pages" id="pages"></div></div>
+<div class="card"><h3>Google Ads, from January to February</h3>
+<ul class="ul"><li>We'll launch once the site has some data behind it</li><li>We'll set the budget after checking current auction rates for our keywords, not from a guess</li><li>We've managed Google Ads for US medical billing companies on budgets up to $9,000 a month</li></ul>
+<div class="exp"><div><b>$9,000</b><small>Monthly budgets we've managed</small></div><div><b>3 to 4</b><small>Quality leads a day at that level</small></div></div></div>
+</div>
+<div class="card scroll" style="margin-top:20px"><h3>The year ahead, month by month</h3>
+<div class="lanes" id="lanes"></div>
+<div class="key"><span><i style="background:repeating-linear-gradient(135deg,var(--blue) 0 3px,transparent 3px 6px);border-radius:3px"></i>Ads launch window</span><span><i style="background:var(--blue);border-radius:3px"></i>Ads live</span><span><i style="background:var(--s3);border-radius:3px"></i>SEO building</span><span><i style="background:var(--green);border-radius:3px"></i>Organic leads, growing</span></div></div>
+<div class="callout"><b>You may ask: Why not cold calling from day one?</b><p>Because it means a full-time salary before we have a single client. Cold calling is our next step, and we already have someone in mind for it. Starting with SEO and ads keeps costs low while we prove the model.</p></div>
+</div></section>
+
+<section class="band divider" id="ready"><div class="wrap">
+<h2>Before the first client signs</h2>
+<p class="lede">Being ready matters as much as getting the lead.</p>
+<div class="checks">
+<div class="ck"><i></i><div><b>US business address</b><span>For Google Business Profile and the registration</span></div></div>
+<div class="ck"><i></i><div><b>Service agreement</b><span>Clear scope, fees and timelines for every credentialing client</span></div></div>
+<div class="ck"><i></i><div><b>HIPAA policies, plus a BAA ready for every client</b><span>Patient data protected from day one</span></div></div>
+<div class="ck"><i></i><div><b>CRM</b><span>Every lead tracked from first contact to signed client</span></div></div>
+</div>
+<h3 style="margin-top:44px">The billing side, as we grow</h3><p class="lede" style="margin-top:6px">This is what a complete billing operation looks like. We'll build it step by step, as clients come in.</p>
+<div class="card scroll" style="margin-top:14px"><table class="fn"><thead><tr><th>Function</th><th>What it covers</th></tr></thead><tbody>
+<tr><td>Medical credentialer</td><td>Payer enrollment, CAQH, re-credentialing, hospital privileges</td></tr>
+<tr><td>Medical biller</td><td>Claim submission, payment posting, AR follow-up</td></tr>
+<tr><td>Medical coder</td><td>CPT/ICD-10 coding, fewer denials from coding errors</td></tr>
+<tr><td>Revenue cycle management</td><td>The full cycle from patient eligibility to final payment, denial management and reporting</td></tr>
+<tr><td>Compliance</td><td>HIPAA policies, a BAA with every client, staff training, audit trail</td></tr>
+<tr><td>IT security</td><td>Encrypted storage, access control, secure remote access to patient data</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+<h2>What comes next</h2><p class="lede">We're not starting big. Each step below comes in when revenue supports it.</p>
+<div class="road">
+<div class="rd"><b>Business development person</b><span>Experienced in cold calling for medical billing. Once the first clients are signed</span></div>
+<div class="rd"><b>Cold calling</b><span>A third lead source next to SEO and ads, together with the BD hire</span></div>
+<div class="rd"><b>E&amp;O and cyber liability insurance</b><span>Before billing clients start</span></div>
+<div class="rd"><b>Billing software and clearinghouse</b><span>When the first billing client signs</span></div>
+<div class="rd"><b>Office</b><span>Bringing the team into one place, once revenue is steady</span></div>
+</div>
+<h2 style="margin-top:64px">In short</h2>
+<div class="sum">
+<div class="sm"><b>The groundwork is done</b><span>The website, team, SEO and strategy are already in place</span></div>
+<div class="sm"><b>No references? Not a problem</b><span>The model gets around the biggest problem new billing companies face</span></div>
+<div class="sm"><b>Costs follow clients</b><span>Every hire is backed by a signed client</span></div>
+<div class="sm"><b>A clear ask</b><span>£1,000 to £1,500 a month, with a monthly report so you always know where it goes</span></div>
+</div>
+<p class="lede" style="margin-top:28px;color:var(--ink)">We'd be glad to walk you through any part of this on a call.</p>
+<p class="note" style="margin-top:14px">Calculators are illustrations from the inputs shown, not forecasts. Past campaign figures are from our own previous work in this niche.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const short=n=>n>=1e6?'$'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':'$'+Math.round(n/1e3)+'k';
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const J=[
+{t:'Lead',s:'A doctor finds us through Google',h:'A doctor finds us through Google, searching for credentialing help',p:'A doctor who needs credentialing needs it now, and cares about speed, not references.'},
+{t:'Credentialing client',s:'They sign with us. No reference asked',h:'They sign with us. No reference asked',p:'Senior medical billing professionals we already work with take the call, hold the meeting, understand how the practice works, and convert the lead.'},
+{t:'Trust built',s:'2 to 3 months working together',h:'2 to 3 months working together on their payer enrollments',p:'By the end of it, they know our work and we know their practice.'},
+{t:'Billing client',s:'We offer billing as a team they already know',h:'We offer billing as a team they already know',p:'One billing client is recurring income every month, often for years, because practices rarely switch billing companies once things work.'},
+{t:'Reference',s:'They close our next billing deal',h:'They become the reference that closes our next billing deal',p:'Each client opens the door for the next one. That\'s the whole model.'}];
+$('steps').innerHTML=J.map((j,i)=>'<button class="stp" type="button" data-i="'+i+'"><i>'+(i+1)+'</i><div><b>'+j.t+'</b><span>'+j.s+'</span></div></button>').join('');
+const stps=[...document.querySelectorAll('.stp')];
+let cur=0,playing=!reduce,timer=null,start=0;const DUR=5200;
+const show=i=>{cur=(i+J.length)%J.length;const j=J[cur];
+stps.forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('done',k<cur)});
+$('pk').textContent='Step '+(cur+1)+' of 5';$('ph').textContent=j.h;$('pp').textContent=j.p;start=performance.now()};
+const loop=t=>{if(playing){const e=(t-start)/DUR;$('pb').style.width=Math.min(100,e*100)+'%';if(e>=1)show(cur+1)}timer=requestAnimationFrame(loop)};
+const setPlay=v=>{playing=v;$('play').textContent=v?'Pause':'Play';if(v)start=performance.now();else $('pb').style.width='0'};
+stps.forEach(b=>b.addEventListener('click',()=>{setPlay(false);show(+b.dataset.i)}));
+$('prev').addEventListener('click',()=>{setPlay(false);show(cur-1)});
+$('next').addEventListener('click',()=>{setPlay(false);show(cur+1)});
+$('play').addEventListener('click',()=>setPlay(!playing));
+show(0);setPlay(playing);timer=requestAnimationFrame(loop);
+
+const now=[['var(--blue)','Developer'],['var(--blue)','Content writer'],['var(--blue)','Graphic designer'],['var(--green)','SEO specialist'],['var(--green)','SEO specialist'],['var(--green)','SEO specialist'],['var(--amber)','Social media']];
+const grow=[['var(--green)','Medical credentialer'],['var(--green)','Medical biller'],['var(--green)','Medical coder'],['var(--blue)','RCM'],['var(--blue)','Compliance'],['var(--blue)','IT security']];
+const seat=(s,dim)=>'<div class="seat'+(dim?' dim':'')+'" style="--c:'+s[0]+'"><i></i>'+s[1]+'</div>';
+const team=g=>{$('sNow').innerHTML=now.map(s=>seat(s,false)).join('');$('sGrow').innerHTML=grow.map(s=>seat(s,!g)).join('');
+$('gGrow').classList.toggle('dim',!g);$('gGrow').classList.toggle('lit',g);$('tNow').classList.toggle('on',!g);$('tGrow').classList.toggle('on',g)};
+$('tNow').addEventListener('click',()=>team(false));$('tGrow').addEventListener('click',()=>team(true));team(false);
+
+
+
+const C=[
+['Team','The current team','The 7 people already working on the project'],
+['☎','US business phone (RingCentral)','The site has no phone number yet, and a doctor won\'t trust a credentialing company they can\'t call'],
+['RDP','Our own RDP','We share one today. We need our own for ads, social media and, later, secure work with client data'],
+['Links','Paid backlinks','We\'ve run this strategy before and know it works. We lack the funds to run it for WeCare'],
+['PR','Press releases','They build trust and brand searches for a new company, which is exactly what we are']];
+$('cov').innerHTML=C.map(c=>'<div class="cv"><span class="ic">'+c[0]+'</span><div><b>'+c[1]+'</b><span class="s">'+c[2]+'</span></div></div>').join('');
+
+const mk=[{g:'Billing outsourcing',r:[['2024',6.26],['2034',18.88,1]]},{g:'Credentialing services',r:[['2024',6.85],['2032',13.25,1]]}];
+$('mkt').innerHTML=mk.map(m=>'<p class="mg">'+m.g+'</p>'+m.r.map(r=>'<div class="mbar"><span>'+r[0]+'</span><div class="t"><div class="f'+(r[2]?' hot':'')+'" data-w="'+(r[1]/20*100)+'"></div></div><span class="v">$'+r[1].toFixed(2)+'B</span></div>').join('')).join('');
+
+const pages=[[4,'Service pages','Credentialing, CAQH, EDI/EFT/ERA, hospital'],[10,'Payer pages','Medicare, Florida Medicaid, Florida Blue, Aetna, UHC and more'],[4,'Specialty pages','Mental health, physical therapy, dental, NP/PA'],[6,'Florida city pages','Miami, Tampa, Orlando, Jacksonville, Fort Lauderdale, St. Pete']];
+$('pages').innerHTML=pages.map(p=>'<div class="pg"><b>'+p[0]+'</b><span>'+p[1]+'</span><small>'+p[2]+'</small></div>').join('');
+
+const months=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const lane=(n,c)=>'<div class="lane"><span>'+n+'</span>'+c.map(x=>x==='win'?'<i class="win"></i>':'<i style="background:'+x+'"></i>').join('')+'</div>';
+$('lanes').innerHTML='<div class="mh"><span></span>'+months.map(m=>'<span>'+m+'</span>').join('')+'</div>'+
+lane('Ads',months.map((m,i)=>i===0?'var(--s2)':i===1?'win':'var(--blue)'))+
+lane('SEO',months.map((m,i)=>i<3?'var(--s3)':'color-mix(in srgb,var(--green) '+Math.min(100,40+(i-3)*7.5)+'%,var(--s3))'));
+
+const fill=el=>el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%');
+const cred=()=>{const d=+$('cd').value,l=+$('cl').value,p=+$('cp').value;
+$('cdo').textContent=d+' days';$('clo').textContent=usd(l);$('cpo').textContent=p+(p>1?' providers':' provider');
+$('cr').textContent=usd(d*l*p);$('cr1').textContent=usd(d*l);$('cr2').textContent=usd(7*l*p)};
+const bill=()=>{const p=+$('bp').value,c=+$('bc').value,r=+$('br').value;
+$('bpo').textContent=p+(p>1?' providers':' provider');$('bco').textContent=usd(c);$('bro').textContent=r+'%';
+const y=p*c*r/100;$('bres').textContent=usd(y);$('bm').textContent=usd(y/12);$('bt').textContent=short(p*c)};
+const run={cd:cred,cl:cred,cp:cred,bp:bill,bc:bill,br:bill};
+for(const id in run){const el=$(id);fill(el);el.addEventListener('input',()=>{fill(el);run[id]()})}
+cred();bill();
+
+const fs=[...document.querySelectorAll('.mbar .f')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const f of fs)f.style.width=f.dataset.w+'%';io.disconnect()}},{threshold:.2});
+io.observe($('mkt'));
+setTimeout(()=>{for(const f of fs)if(!f.style.width||f.style.width==='0px')f.style.width=f.dataset.w+'%'},2500);
+
+const qbs=[...document.querySelectorAll('.qb')];
+const secs=['q1','q2','q3','q4','evidence'].map(id=>$(id));
+const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){qbs.forEach(q=>q.classList.toggle('on',q.dataset.q===e.target.id))}},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>so.observe(s));
+}
+</script>
+</body>
+</html>
